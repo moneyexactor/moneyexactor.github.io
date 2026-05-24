@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="description" content="Cadence — a clean, fast, private habit tracker. Build streaks, visualize consistency, own your data." />
+  <title>Cadence — Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236366f1'/%3E%3Cpath d='M28 52l14 14 30-30' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Cadence</span>
+          <span class="brand-tag">Habit Tracker</span>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist">
+        <button class="nav-item active" data-view="today" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Today</span>
+        </button>
+        <button class="nav-item" data-view="habits" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Habits</span>
+        </button>
+        <button class="nav-item" data-view="stats" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
+          <span>Statistics</span>
+        </button>
+        <button class="nav-item" data-view="settings" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label">Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Today</h1>
+            <p class="page-sub" id="pageSub"></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="newHabitBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New habit</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Today view -->
+      <section class="view view-today active" data-view="today">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-label">Completion</div>
+            <div class="summary-value" id="todayProgressLabel">0 / 0</div>
+            <div class="progress">
+              <div class="progress-bar" id="todayProgressBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Active streaks</div>
+            <div class="summary-value" id="activeStreaks">0</div>
+            <div class="summary-foot" id="activeStreaksFoot">No streaks yet</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">This week</div>
+            <div class="summary-value" id="weekRate">0%</div>
+            <div class="summary-foot">Avg. completion</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Best streak</div>
+            <div class="summary-value" id="bestStreak">0</div>
+            <div class="summary-foot" id="bestStreakFoot">days</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Today's habits</h2>
+          <div class="weekstrip" id="weekStrip" aria-label="This week"></div>
+        </div>
+        <div class="habit-list" id="todayList"></div>
+        <div class="empty" id="todayEmpty" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>No habits yet</h3>
+          <p>Create your first habit to start tracking your cadence.</p>
+          <button class="btn btn-primary" data-action="new-habit">Create habit</button>
+        </div>
+      </section>
+
+      <!-- Habits view -->
+      <section class="view view-habits" data-view="habits">
+        <div class="habit-grid" id="habitGrid"></div>
+        <div class="empty" id="habitsEmpty" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>No habits yet</h3>
+          <p>Add habits, set your weekly target, and watch your streak grow.</p>
+          <button class="btn btn-primary" data-action="new-habit">Add habit</button>
+        </div>
+      </section>
+
+      <!-- Stats view -->
+      <section class="view view-stats" data-view="stats">
+        <div class="stats-header">
+          <div>
+            <h2 id="heatmapTitle">All habits</h2>
+            <p class="muted" id="heatmapSubtitle">Last 365 days</p>
+          </div>
+          <select id="heatmapSelect" class="select"></select>
+        </div>
+        <div class="heatmap-wrap">
+          <div class="heatmap-months" id="heatmapMonths"></div>
+          <div class="heatmap-body">
+            <div class="heatmap-days" aria-hidden="true">
+              <span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span>
+            </div>
+            <div class="heatmap" id="heatmap" role="img" aria-label="Yearly activity heatmap"></div>
+          </div>
+          <div class="heatmap-legend">
+            <span>Less</span>
+            <span class="cell l0"></span>
+            <span class="cell l1"></span>
+            <span class="cell l2"></span>
+            <span class="cell l3"></span>
+            <span class="cell l4"></span>
+            <span>More</span>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+      </section>
+
+      <!-- Settings view -->
+      <section class="view view-settings" data-view="settings">
+        <div class="settings-card">
+          <h3>Appearance</h3>
+          <div class="row">
+            <div>
+              <div class="row-title">Theme</div>
+              <div class="row-sub">Switch between light and dark</div>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Theme">
+              <button data-theme-set="light" role="radio">Light</button>
+              <button data-theme-set="dark" role="radio">Dark</button>
+              <button data-theme-set="system" role="radio">System</button>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-title">Week starts on</div>
+              <div class="row-sub">Used by the week strip and heatmap</div>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Week start">
+              <button data-week-start="0" role="radio">Sunday</button>
+              <button data-week-start="1" role="radio">Monday</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Your data</h3>
+          <p class="muted">Cadence stores everything locally in your browser. Nothing is sent to a server.</p>
+          <div class="settings-actions">
+            <button class="btn" id="exportBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              Export JSON
+            </button>
+            <button class="btn" id="importBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+              Import JSON
+            </button>
+            <input type="file" id="importFile" accept="application/json" hidden />
+            <button class="btn btn-danger" id="resetBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              Erase all data
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Keyboard shortcuts</h3>
+          <ul class="kbd-list">
+            <li><kbd>N</kbd> <span>New habit</span></li>
+            <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <span>Switch tabs</span></li>
+            <li><kbd>T</kbd> <span>Toggle theme</span></li>
+            <li><kbd>Esc</kbd> <span>Close dialogs</span></li>
+          </ul>
+        </div>
+
+        <p class="footer-note">
+          Cadence v1.0 · Built with vanilla web technologies · Your data stays on this device.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Habit modal -->
+  <div class="modal" id="habitModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="document">
+      <header class="modal-head">
+        <h2 id="modalTitle">New habit</h2>
+        <button class="icon-btn" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <form id="habitForm" class="modal-body">
+        <input type="hidden" id="habitId" />
+
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input type="text" id="habitName" placeholder="e.g. Read for 20 minutes" required maxlength="60" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Icon</span>
+            <input type="text" id="habitIcon" placeholder="📖" maxlength="2" />
+          </label>
+          <div class="field">
+            <span class="field-label">Color</span>
+            <div class="color-grid" id="colorGrid" role="radiogroup" aria-label="Color"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Frequency</span>
+          <div class="seg seg-block" role="radiogroup" aria-label="Frequency">
+            <button type="button" data-freq="daily" class="active" role="radio">Daily</button>
+            <button type="button" data-freq="weekly" role="radio">Weekly target</button>
+          </div>
+          <div class="freq-detail" id="freqDetail">
+            <label class="inline">
+              Target
+              <input type="number" id="habitTarget" min="1" max="7" value="5" />
+              <span>days per week</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Notes <small class="muted">(optional)</small></span>
+          <textarea id="habitNotes" rows="2" maxlength="200" placeholder="Why does this matter?"></textarea>
+        </label>
+
+        <footer class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="deleteHabitBtn" hidden>Delete</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save habit</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm dialog -->
+  <div class="modal" id="confirmModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel small" role="document">
+      <header class="modal-head">
+        <h2 id="confirmTitle">Are you sure?</h2>
+      </header>
+      <div class="modal-body">
+        <p id="confirmMessage" class="muted">This action cannot be undone.</p>
+      </div>
+      <footer class="modal-foot">
+        <div class="spacer"></div>
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
